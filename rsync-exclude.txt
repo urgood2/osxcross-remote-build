@@ -1,0 +1,67 @@
+# IMPORTANT: rsync processes rules top-to-bottom. Include rules must come
+# before the exclude rules they override.
+
+# Preserve CMakeLists.txt files everywhere (before *.txt exclude)
++ CMakeLists.txt
++ */
+
+# Git history (large, not needed for compilation)
+- .git/
+
+# Local build artifacts
+- build/
+- build-*/
+- out/
+- .ccache/
+
+# Assets (only needed at runtime on Mac, not for C++ compilation)
+- assets/
+
+# IDE and editor files
+- .vscode/
+- .idea/
+- *.xcodeproj/
+- *.xcworkspace/
+- compile_commands.json
+
+# macOS filesystem junk
+- .DS_Store
+- *.dSYM/
+
+# Documentation and non-source files
+- docs/
+- scripts/
+- tests/baselines/
+- reviews/
+- planning/
+
+# Media files (not needed for compilation)
+- *.png
+- *.jpg
+- *.jpeg
+- *.gif
+- *.wav
+- *.ogg
+- *.mp3
+- *.ttf
+- *.otf
+- *.aseprite
+- *.tps
+- *.pdf
+
+# Build log / text files (CMakeLists.txt already included above)
+- *.txt
+
+# Web build
+- build-emc/
+- *.zip
+
+# Python
+- __pycache__/
+- *.pyc
+
+# Claude / AI tool state
+- .claude/
+
+# Markdown files
+- *.md
